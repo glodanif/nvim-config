@@ -642,7 +642,6 @@ require("lazy").setup({
 				-- ts_ls = {},
 
 				stylua = {}, -- Used to format Lua code
-				zls = {},
 
 				-- Special Lua Config, as recommended by neovim help docs
 				lua_ls = {
@@ -686,7 +685,15 @@ require("lazy").setup({
 			--    :Mason
 			--
 			-- You can press `g?` for help in this menu.
+
+			if vim.fn.hostname() == "void" then
+				servers.lua_ls = nil
+			end
+
 			local ensure_installed = vim.tbl_keys(servers or {})
+			if vim.fn.hostname() == "void" then
+				ensure_installed = {}
+			end
 			vim.list_extend(ensure_installed, {
 				-- You can add other tools here that you want Mason to install
 			})
