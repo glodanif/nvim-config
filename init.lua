@@ -921,6 +921,7 @@ require("lazy").setup({
 
 	{ -- Highlight, edit, and navigate code
 		"nvim-treesitter/nvim-treesitter",
+		enabled = vim.fn.hostname() ~= "void",
 		lazy = false,
 		build = ":TSUpdate",
 		branch = "main",
